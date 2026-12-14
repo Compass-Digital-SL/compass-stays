@@ -128,6 +128,12 @@ function pinPoint(i) {
 function placeFlatMap() {
   const c = view.chapter;
   fmPins.forEach((g, i) => g.classList.toggle('on', i === c - 1));
+  if (c === 0 && view.local > 0.55) {
+    fmSvg.style.setProperty('--fx', '0px');
+    fmSvg.style.setProperty('--fy', '0px');
+    fmSvg.style.setProperty('--fs', '1');
+    return;
+  }
   if (c === 0) {
     // Leave room for the headline on the left.
     const wide = lengths.vw > 720;
@@ -168,8 +174,10 @@ function paint() {
     lastChapter = c;
   }
 
-  hero.classList.toggle('off', c > 0 || view.local > 0.55);
-  stage.classList.toggle('past-hero', c > 0 || view.local > 0.55);
+  const pastHero = c > 0 || view.local > 0.55;
+  if (pastHero !== hero.classList.contains('off') && !scene) placeFlatMap();
+  hero.classList.toggle('off', pastHero);
+  stage.classList.toggle('past-hero', pastHero);
   hint.classList.toggle('off', window.scrollY - lengths.top > 40);
   bar.style.setProperty('--p', view.progress.toFixed(4));
 
