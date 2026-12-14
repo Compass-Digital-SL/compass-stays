@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kite Lane village homestay: a Compass Digital concept</title>
+<meta name="description" content="A fictional village homestay told by its host family as a miniature 3D map: bus stop, garden, wood-fire kitchen, paddy walk, stars. A Compass Digital concept.">
+<link rel="canonical" href="https://compass-stays.vercel.app/">
+<meta name="theme-color" content="#BFD9EA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://compass-stays.vercel.app/">
+<meta property="og:title" content="Kite Lane: a village family homestay (Compass Digital concept)">
+<meta property="og:description" content="Follow the pins from the last bus stop to the family house, the garden, the wood-fire kitchen, the paddy walk and the night sky.">
+<meta property="og:image" content="https://compass-stays.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/spline-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Kite Lane","url":"https://compass-stays.vercel.app/"},
+{"@type":"Organization","name":"Kite Lane","url":"https://compass-stays.vercel.app/","description":"Kite Lane is a fictional village family homestay, a Compass Digital portfolio concept. It is not a real business."}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top" translate="no" aria-label="Kite Lane, back to the top">
+    <svg class="brand-kite" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1 22 12 12 27 2 12Z" fill="currentColor"/><path d="M12 27c-2 2 2 3 0 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+    <span>Kite Lane</span>
+  </a>
+
+  <nav class="legend" aria-label="Map legend">
+    <button class="legend-toggle" type="button" aria-expanded="false" aria-controls="legend-list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Legend</span>
+    </button>
+    <div class="legend-card" id="legend-list">
+      <p class="legend-title">Map legend</p>
+      <ol>
+        <li><a href="#pin-1" data-pin="1"><span class="n">1</span>Bus stop</a></li>
+        <li><a href="#pin-2" data-pin="2"><span class="n">2</span>The gate</a></li>
+        <li><a href="#pin-3" data-pin="3"><span class="n">3</span>Your room</a></li>
+        <li><a href="#pin-4" data-pin="4"><span class="n">4</span>Garden</a></li>
+        <li><a href="#pin-5" data-pin="5"><span class="n">5</span>Kitchen</a></li>
+        <li><a href="#pin-6" data-pin="6"><span class="n">6</span>Paddy walk</a></li>
+        <li><a href="#pin-7" data-pin="7"><span class="n">7</span>Night sky</a></li>
+      </ol>
+      <ul class="legend-more">
+        <li><a href="#look"><span class="sym" aria-hidden="true"></span>Look around</a></li>
+        <li><a href="#postcard"><span class="sym stamp" aria-hidden="true"></span>Write a postcard</a></li>
+      </ul>
+      <svg class="legend-scale" viewBox="0 0 120 14" aria-hidden="true"><path d="M2 8h116M2 4v8M40 4v8M80 4v8M118 4v8" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>
+      <p class="legend-foot">Not to scale. Dashed line: our walk.</p>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="story" class="story" aria-labelledby="hero-title">
+    <div class="stage" id="stage">
+      <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+
+      <div class="flatmap" aria-hidden="true">
+        <svg id="flatmap" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="paddy" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#8CC63F"/><path d="M0 8h8M8 0v8" stroke="#C8DE8A" stroke-width="1.2"/></pattern>
+          </defs>
+          <path d="M14 30 Q30 8 120 14 T300 10 Q402 6 408 40 L412 270 Q404 292 300 290 T110 292 Q16 296 10 260 Z" fill="#7FB069" stroke="#0E4A55" stroke-width="2"/>
+          <rect x="314" y="18" width="92" height="262" rx="6" fill="url(#paddy)"/>
+          <path d="M295 6 Q302 80 304 150 Q300 220 290 296" stroke="#5EA9C4" stroke-width="8" fill="none"/>
+          <path d="M0 262 Q55 250 110 218 T210 194 T310 226 T420 272" stroke="#D9C9A3" stroke-width="15" fill="none" stroke-linecap="round"/>
+          <path d="M55 242 C90 226 150 196 188 184 S228 162 238 148 S180 118 146 104 S240 82 276 100 S318 150 336 186 S150 120 80 66" stroke="#0E4A55" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+          <g fill="#F4F1EA" stroke="#0E4A55" stroke-width="1.5">
+            <rect x="214" y="128" width="50" height="28"/><rect x="250" y="62" width="22" height="16"/>
+            <rect x="26" y="196" width="16" height="12"/><rect x="62" y="270" width="16" height="12"/><rect x="100" y="246" width="16" height="12"/>
+          </g>
+          <ellipse cx="80" cy="60" rx="26" ry="12" fill="#8E9590" stroke="#0E4A55" stroke-width="1.5"/>
+          <g fill="#2F6B34">
+            <circle cx="120" cy="96" r="7"/><circle cx="140" cy="84" r="6"/><circle cx="96" cy="116" r="8"/><circle cx="170" cy="70" r="6"/><circle cx="60" cy="130" r="7"/><circle cx="40" cy="160" r="6"/><circle cx="196" cy="40" r="7"/><circle cx="240" cy="40" r="6"/>
+          </g>
+          <g class="fm-pins" font-family="Caprasimo, Georgia, serif" font-size="11" text-anchor="middle">
+            <g data-pin="1"><circle cx="55" cy="242" r="9"/><text x="55" y="246">1</text></g>
+            <g data-pin="2"><circle cx="188" cy="184" r="9"/><text x="188" y="188">2</text></g>
+            <g data-pin="3"><circle cx="238" cy="148" r="9"/><text x="238" y="152">3</text></g>
+            <g data-pin="4"><circle cx="146" cy="104" r="9"/><text x="146" y="108">4</text></g>
+            <g data-pin="5"><circle cx="276" cy="100" r="9"/><text x="276" y="104">5</text></g>
+            <g data-pin="6"><circle cx="336" cy="186" r="9"/><text x="336" y="190">6</text></g>
+            <g data-pin="7"><circle cx="80" cy="66" r="9"/><text x="80" y="70">7</text></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="window" id="window" aria-hidden="true"></div>
+
+      <header class="hero" id="top">
+        <h1 id="hero-title">A family homestay in a paddy village, at the end of the bus line</h1>
+        <p class="lead">We’re the family at <span translate="no">Kite Lane</span>. Get off at the last stop, follow the pins, and we’ll show you round the way we’d walk you home.</p>
+        <p class="hero-actions">
+          <a class="btn btn-ink" href="#postcard">Write us a postcard</a>
+          <a class="btn btn-line" href="#pin-1" data-pin="1">Follow the pins</a>
+        </p>
+        <p class="concept-note"><span translate="no">Kite Lane</span> is a fictional Compass Digital concept. The family, house and photos are samples.</p>
+        <p class="hint" aria-hidden="true">Scroll to walk. Drag the map to turn it.</p>
+      </header>
+
+      <div class="cards">
+        <article class="chapter" id="pin-1" aria-labelledby="pin-1-t" data-photo="0">
+          <p class="pin-no" aria-hidden="true">1</p>
+          <h2 id="pin-1-t">Get off at the last stop</h2>
+          <p>The bus from town turns round at the shelter by the junction. Tell us which bus you’re on and one of us will be waiting, with an umbrella or a torch.</p>
+          <p class="note">Ask the driver for Kite Lane. He knows the gate.</p>
+          <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1743007783898-38a8aa534815?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1743007783898-38a8aa534815?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1743007783898-38a8aa534815?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" width="1600" height="1067" alt="A pale blue public bus driving along a sunny Sri Lankan road in Mirissa" loading="lazy"></figure>
+        </article>
+        <article class="chapter" id="pin-2" aria-labelledby="pin-2-t" data-photo="1">
+          <p class="pin-no" aria-hidden="true">2</p>
+          <h2 id="pin-2-t">Through the gate and up the lane</h2>
+          <p>A white wall, two posts and a dog who barks once, then sits down. Leave your shoes on the verandah. There’s tea before anything else.</p>
+          <p class="note">Tea first, questions later.</p>
+          <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1647771167457-c82f4850bb7e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1647771167457-c82f4850bb7e?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1647771167457-c82f4850bb7e?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" width="1600" height="1067" alt="A small white house with a wooden roof among tall trees" loading="lazy"></figure>
+        </article>
+        <article class="chapter" id="pin-3" aria-labelledby="pin-3-t" data-photo="2">
+          <p class="pin-no" aria-hidden="true">3</p>
+          <h2 id="pin-3-t">Your room, at the side of the house</h2>
+          <p>The guest rooms open onto the side verandah, each with a fan, a net over the bed and a window onto the garden. You get a key; we knock before we come in.</p>
+          <p class="note">We air the nets every morning.</p>
+          <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1533633310920-cc9bf1e7f9b0?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1533633310920-cc9bf1e7f9b0?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1533633310920-cc9bf1e7f9b0?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" width="1600" height="1067" alt="A wooden bed under a white mosquito net in a simple guest room" loading="lazy"></figure>
+        </article>
+        <article class="chapter" id="pin-4" aria-labelledby="pin-4-t" data-photo="3">
+          <p class="pin-no" aria-hidden="true">4</p>
+          <h2 id="pin-4-t">Coconuts, a jak tree and a well</h2>
+          <p>Most of breakfast grows within twenty steps of your door. Point at a king coconut and we’ll open it for you on the spot.</p>
+          <p class="note">The hammock is first come, first served.</p>
+          <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1743947063482-3a7f53a6e0d9?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1743947063482-3a7f53a6e0d9?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1743947063482-3a7f53a6e0d9?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" width="1600" height="1067" alt="A bunch of yellow king coconuts resting on a wooden stool" loading="lazy"></figure>
+        </article>
+        <article class="chapter" id="pin-5" aria-labelledby="pin-5-t" data-photo="4">
+          <p class="pin-no" aria-hidden="true">5</p>
+          <h2 id="pin-5-t">Cook with us on the wood fire</h2>
+          <p>Amma cooks in clay pots on the hearth behind the house. Come in, scrape a coconut, and eat the curry you helped make.</p>
+          <p class="note">Rice and curry at eight. No rush.</p>
+          <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1551982932-92d213f565a7?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1551982932-92d213f565a7?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1551982932-92d213f565a7?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" width="1600" height="1067" alt="A black clay pot on bricks over burning firewood" loading="lazy"></figure>
+        </article>
+        <article class="chapter" id="pin-6" aria-labelledby="pin-6-t" data-photo="5">
+          <p class="pin-no" aria-hidden="true">6</p>
+          <h2 id="pin-6-t">Walk the bunds at first light</h2>
+          <p>Before the heat, we walk the narrow banks between the fields down to the canal. Our neighbours farm these plots. Say hello and they’ll show you the work.</p>
+          <p class="note">Wear shoes you don’t mind getting muddy.</p>
+          <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1642518939037-4652638c17a7?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1642518939037-4652638c17a7?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1642518939037-4652638c17a7?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" width="1600" height="1067" alt="A farmer standing in a green rice paddy near Ambanpola, Sri Lanka" loading="lazy"></figure>
+        </article>
+        <article class="chapter" id="pin-7" aria-labelledby="pin-7-t" data-photo="6">
+          <p class="pin-no" aria-hidden="true">7</p>
+          <h2 id="pin-7-t">Then the lights go out and the stars come up</h2>
+          <p>There are no street lights out here. We climb the flat rock behind the house with a mat and a flask, and count satellites until someone falls asleep.</p>
+          <p class="note">Bring a jumper. The rock gets cool.</p>
+          <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1656937693729-8dc58b9d6c74?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1656937693729-8dc58b9d6c74?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1656937693729-8dc58b9d6c74?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" width="1600" height="1067" alt="The Milky Way over dark mountains on a clear night" loading="lazy"></figure>
+        </article>
+      </div>
+
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    </div>
+  </section>
+
+  <section id="look" class="look" aria-labelledby="look-t">
+    <div class="wrap look-grid">
+      <div class="look-copy">
+        <h2 id="look-t">Look around the house</h2>
+        <p>Turn the reel to see the rooms, the table and the lanes round the village.</p>
+        <p class="sample-note">Sample photographs from Unsplash, credited below. They are not pictures of a real Kite Lane.</p>
+        <div class="reel-controls">
+          <button class="btn btn-line" type="button" id="reel-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <p class="reel-count" aria-live="polite"><span id="reel-n">1</span> of <span id="reel-total">6</span></p>
+          <button class="btn btn-line" type="button" id="reel-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
+      <div class="viewer">
+        <figure class="viewer-frame">
+          <img id="viewer-img" src="https://images.unsplash.com/photo-1747056032562-1c73b853a79d?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" width="1200" height="900" alt="A cosy bedroom with a mosquito net and green trees outside the window" loading="lazy">
+          <figcaption id="viewer-cap">Guest room with a net</figcaption>
+        </figure>
+        <div class="reel-wrap">
+          <ol class="reel" id="reel" aria-label="Photo reel">
+            <li style="--i:0"><button type="button" data-src="https://images.unsplash.com/photo-1747056032562-1c73b853a79d" data-alt="A cosy bedroom with a mosquito net and green trees outside the window" data-cap="Guest room with a net"><img src="https://images.unsplash.com/photo-1747056032562-1c73b853a79d?auto=format&amp;fit=crop&amp;w=200&amp;h=200&amp;q=60" width="200" height="200" alt="" loading="lazy"><span class="vh">Guest room</span></button></li>
+            <li style="--i:1"><button type="button" data-src="https://images.unsplash.com/photo-1743525700011-afac212694d7" data-alt="A spread of Sri Lankan curries in small bowls around rice" data-cap="A rice and curry table"><img src="https://images.unsplash.com/photo-1743525700011-afac212694d7?auto=format&amp;fit=crop&amp;w=200&amp;h=200&amp;q=60" width="200" height="200" alt="" loading="lazy"><span class="vh">Rice and curry</span></button></li>
+            <li style="--i:2"><button type="button" data-src="https://images.unsplash.com/photo-1758539294441-1afe00fbb9b5" data-alt="Village houses and trees beside green paddy fields under a cloudy sky" data-cap="Houses at the edge of the fields"><img src="https://images.unsplash.com/photo-1758539294441-1afe00fbb9b5?auto=format&amp;fit=crop&amp;w=200&amp;h=200&amp;q=60" width="200" height="200" alt="" loading="lazy"><span class="vh">Village houses</span></button></li>
+            <li style="--i:3"><button type="button" data-src="https://images.unsplash.com/photo-1742327671086-f3d4da4ce7d5" data-alt="A green three-wheeler parked on a road with the sea and sunset behind" data-cap="A three-wheeler at sunset"><img src="https://images.unsplash.com/photo-1742327671086-f3d4da4ce7d5?auto=format&amp;fit=crop&amp;w=200&amp;h=200&amp;q=60" width="200" height="200" alt="" loading="lazy"><span class="vh">Three-wheeler</span></button></li>
+            <li style="--i:4"><button type="button" data-src="https://images.unsplash.com/photo-1786882549177-93889a573a20" data-alt="A dirt path beside a small irrigation stream through a golden rice paddy" data-cap="The path by the stream"><img src="https://images.unsplash.com/photo-1786882549177-93889a573a20?auto=format&amp;fit=crop&amp;w=200&amp;h=200&amp;q=60" width="200" height="200" alt="" loading="lazy"><span class="vh">Paddy path</span></button></li>
+            <li style="--i:5"><button type="button" data-src="https://images.unsplash.com/photo-1743947063482-3a7f53a6e0d9" data-alt="Yellow king coconuts on a wooden stool" data-cap="King coconuts from the garden"><img src="https://images.unsplash.com/photo-1743947063482-3a7f53a6e0d9?auto=format&amp;fit=crop&amp;w=200&amp;h=200&amp;q=60" width="200" height="200" alt="" loading="lazy"><span class="vh">King coconuts</span></button></li>
+          </ol>
+          <span class="reel-hub" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-t">
+    <div class="wrap notes-inner">
+      <h2 id="notes-t">How a stay with us usually goes</h2>
+      <ul class="notes-list" data-sample>
+        <li><strong>Getting here:</strong> tell us your bus or train and we meet you at the stop.</li>
+        <li><strong>Rooms:</strong> two guest rooms, each with a fan, a net and its own key.</li>
+        <li><strong>Meals:</strong> breakfast and dinner cooked at home, vegetarian if you like.</li>
+        <li><strong>Mornings:</strong> paddy walk at half past six, back for tea.</li>
+        <li><strong>Evenings:</strong> torch walk, then the rock and the stars.</li>
+      </ul>
+      <p class="sample-note">Concept sample: these house notes are illustrative, not a real offer. No prices are shown because none exist.</p>
+    </div>
+  </section>
+
+  <section id="postcard" class="post" aria-labelledby="post-t">
+    <div class="wrap">
+      <h2 id="post-t">Write us a postcard</h2>
+      <p class="post-lead">Tell us when you’d like to come and who’s coming. Your postcard opens as a message to Compass Digital on WhatsApp or email. Nothing is booked or paid here.</p>
+
+      <form class="card" id="card-form" novalidate>
+        <div class="card-inner">
+          <div class="face front">
+            <img src="https://images.unsplash.com/photo-1758539294441-1afe00fbb9b5?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" width="1200" height="800" alt="" loading="lazy">
+            <p class="greet">Greetings from <span translate="no">Kite Lane</span></p>
+            <button class="btn btn-paper turn" type="button" id="turn-over">Turn over and write</button>
+          </div>
+
+          <div class="face back">
+            <div class="side message">
+              <label class="hand" for="f-note">Dear Kite Lane family,</label>
+              <textarea id="f-note" name="note" rows="5" placeholder="Anything we should know: food, arrival time, questions…"></textarea>
+              <label class="small" for="f-name">From</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name…">
+              <p class="err" id="e-name" hidden>Please write your name.</p>
+            </div>
+            <div class="side address">
+              <div class="stamp-box" aria-hidden="true"><span>Stamp</span></div>
+              <p class="to">To: <span translate="no">Kite Lane</span>, c/o Compass Digital, Colombo</p>
+              <div class="line">
+                <label for="f-date">Arriving</label>
+                <input id="f-date" name="date" type="date" required>
+              </div>
+              <p class="err" id="e-date" hidden>Please choose a day from today on.</p>
+              <div class="line steppers">
+                <div class="stepper" data-field="nights">
+                  <span class="lbl" id="l-nights">Nights</span>
+                  <button type="button" data-step="-1" aria-label="One night fewer">−</button>
+                  <output id="v-nights" aria-labelledby="l-nights">2</output>
+                  <button type="button" data-step="1" aria-label="One night more">+</button>
+                </div>
+                <div class="stepper" data-field="adults">
+                  <span class="lbl" id="l-adults">Adults</span>
+                  <button type="button" data-step="-1" aria-label="One adult fewer">−</button>
+                  <output id="v-adults" aria-labelledby="l-adults">2</output>
+                  <button type="button" data-step="1" aria-label="One adult more">+</button>
+                </div>
+                <div class="stepper" data-field="children">
+                  <span class="lbl" id="l-children">Children</span>
+                  <button type="button" data-step="-1" aria-label="One child fewer">−</button>
+                  <output id="v-children" aria-labelledby="l-children">0</output>
+                  <button type="button" data-step="1" aria-label="One child more">+</button>
+                </div>
+              </div>
+              <div class="line">
+                <label for="f-phone">WhatsApp or phone</label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+94 7X XXX XXXX…">
+              </div>
+              <p class="err" id="e-phone" hidden>Please add a number we can reply to.</p>
+            </div>
+            <div class="back-actions">
+              <button class="btn btn-line" type="button" id="turn-back">Turn to the picture</button>
+              <button class="btn btn-ink" type="submit" id="post-it">Post it</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 80 96"><rect x="2" y="2" width="76" height="92" rx="2" fill="#D2261C"/><rect x="8" y="8" width="64" height="80" fill="none" stroke="#F7E9E6" stroke-width="1.5"/><path d="M40 20 58 44 40 72 22 44Z" fill="#F7E9E6"/><path d="M40 72c-4 4 4 6 0 10" stroke="#F7E9E6" stroke-width="1.6" fill="none"/></svg>
+        </div>
+        <div class="postmark" aria-hidden="true"><span id="pm-date"></span></div>
+      </form>
+
+      <div class="sent" id="sent" hidden tabindex="-1">
+        <h3>Your postcard is ready to send</h3>
+        <pre class="summary" id="summary"></pre>
+        <p class="sent-actions">
+          <a class="btn btn-ink" id="send-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn btn-line" id="send-mail" href="#">Send by email</a>
+          <button class="btn btn-text" type="button" id="edit-card">Edit the postcard</button>
+        </p>
+        <p class="sample-note">This is a request only. Nothing is booked or paid, and nobody has confirmed a room yet.</p>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-brand" translate="no">Kite Lane</p>
+    <p>A fictional village homestay made by Compass Digital as a portfolio concept. The family, house, notes and photos are samples, not a real business.</p>
+    <p class="contacts">Talk to Compass Digital: <a href="https://wa.me/94763651998" target="_blank" rel="noopener">WhatsApp +94 76 365 1998</a> · <a href="mailto:info@compassdigital.space">info@compassdigital.space</a> · Colombo, Sri Lanka</p>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      <ul>
+        <li>Bus in Mirissa, rice and curry, king coconuts: Zoshua Colah on Unsplash</li>
+        <li>White house in the trees: Alka Jha on Unsplash</li>
+        <li>Bed with a mosquito net (Ubud): mark chaves on Unsplash</li>
+        <li>Clay pot on firewood (Bandarban): Md. Golam Murshed on Unsplash</li>
+        <li>Farmer in a paddy near Ambanpola: Indika Sriyan on Unsplash</li>
+        <li>Milky Way over mountains (Ladakh): Aakash Solanki on Unsplash</li>
+        <li>Guest room with a net (Vieques): Mick Kirchman on Unsplash</li>
+        <li>Village houses by the fields: Zulfi A on Unsplash</li>
+        <li>Three-wheeler at sunset: Stock Birken on Unsplash</li>
+        <li>Path by the stream (Bali): Rowan Heuvel on Unsplash</li>
+        <li>All under the Unsplash License. The village map is drawn in code.</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<script type="module" src="script.js?v=1"></script>
+</body>
+</html>

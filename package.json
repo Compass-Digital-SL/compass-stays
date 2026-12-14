@@ -1,0 +1,10 @@
+{
+  "name": "compass-stays",
+  "private": true,
+  "description": "Kite Lane: a village family homestay landing page, a Compass Digital portfolio concept.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "UNLICENSED"
+}
