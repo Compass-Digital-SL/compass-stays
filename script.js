@@ -129,9 +129,11 @@ function placeFlatMap() {
   const c = view.chapter;
   fmPins.forEach((g, i) => g.classList.toggle('on', i === c - 1));
   if (c === 0) {
-    fmSvg.style.setProperty('--fx', '0px');
-    fmSvg.style.setProperty('--fy', '0px');
-    fmSvg.style.setProperty('--fs', '1');
+    // Leave room for the headline on the left.
+    const wide = lengths.vw > 720;
+    fmSvg.style.setProperty('--fx', wide ? `${lengths.vw * 0.16}px` : '0px');
+    fmSvg.style.setProperty('--fy', wide ? `${lengths.vh * 0.08}px` : `${lengths.vh * 0.22}px`);
+    fmSvg.style.setProperty('--fs', wide ? '0.9' : '1');
     return;
   }
   const circle = $('circle', fmPins[c - 1]);
@@ -167,6 +169,7 @@ function paint() {
   }
 
   hero.classList.toggle('off', c > 0 || view.local > 0.55);
+  stage.classList.toggle('past-hero', c > 0 || view.local > 0.55);
   hint.classList.toggle('off', window.scrollY - lengths.top > 40);
   bar.style.setProperty('--p', view.progress.toFixed(4));
 
@@ -260,6 +263,15 @@ function setUpStory() {
     storyVisible = entries[0].isIntersecting;
     if (storyVisible) kick();
   }).observe(story);
+  // Fold the legend once the story's stage has scrolled away.
+  new IntersectionObserver((entries) => {
+    const away = !entries[0].isIntersecting;
+    root.classList.toggle('compact-legend', away);
+    if (!away) {
+      legend.classList.remove('open');
+      legendToggle.setAttribute('aria-expanded', 'false');
+    }
+  }, { rootMargin: '0px 0px -60% 0px' }).observe(story);
   paint();
 }
 
@@ -450,6 +462,7 @@ async function startScene() {
   }
 }
 
+if (!immersive) root.classList.add('compact-legend');
 if (immersive) {
   setUpStory();
   if (webglAvailable()) startScene();
