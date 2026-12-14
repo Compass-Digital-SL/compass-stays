@@ -422,8 +422,8 @@ form.addEventListener('submit', (e) => {
   // Drop the stamp onto the stamp box, wherever the layout has put it.
   const box = $('.stamp-box').getBoundingClientRect();
   const card = form.getBoundingClientRect();
-  const stamp = $('.stamp');
-  const mark = $('.postmark');
+  const stamp = form.querySelector('.stamp');
+  const mark = form.querySelector('.postmark');
   stamp.style.left = `${box.left - card.left}px`;
   stamp.style.top = `${box.top - card.top}px`;
   stamp.style.width = `${box.width}px`;

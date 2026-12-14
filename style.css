@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .legend ol a[aria-current="step"] { font-weight: 600; }
 .legend-more { margin-top: .45rem !important; padding-top: .45rem !important; border-top: 1.5px dashed var(--ink-soft); }
 .legend-more .sym { flex: none; width: 24px; height: 16px; border: 2px dashed var(--ink); border-radius: 3px; }
-.legend-more .sym.stamp { width: 18px; height: 22px; margin-inline: 3px; border: 2px dotted var(--paper); background: var(--stamp); box-shadow: 0 0 0 1.5px var(--stamp); }
+.legend-more .sym.sym-stamp { width: 18px; height: 22px; margin-inline: 3px; border: 2px dotted var(--paper); background: var(--stamp); box-shadow: 0 0 0 1.5px var(--stamp); }
 .legend-scale { width: 100%; height: 12px; margin-top: .55rem; color: var(--ink-soft); }
 .legend-foot { font-family: var(--hand); font-size: 1.05rem; line-height: 1.1; margin: .15rem 0 0; color: var(--ink-soft); }
 
