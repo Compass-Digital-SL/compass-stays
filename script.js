@@ -411,6 +411,19 @@ form.addEventListener('submit', (e) => {
   status.textContent = '';
   const text = buildMessage(v);
   $('#pm-date').textContent = `Posted · ${niceDate(todayISO())} · Colombo`;
+  // Drop the stamp onto the stamp box, wherever the layout has put it.
+  const box = $('.stamp-box').getBoundingClientRect();
+  const card = form.getBoundingClientRect();
+  const stamp = $('.stamp');
+  const mark = $('.postmark');
+  stamp.style.left = `${box.left - card.left}px`;
+  stamp.style.top = `${box.top - card.top}px`;
+  stamp.style.width = `${box.width}px`;
+  stamp.style.height = `${box.height}px`;
+  stamp.style.right = 'auto';
+  mark.style.left = `${box.left - card.left - mark.offsetWidth * 0.55}px`;
+  mark.style.top = `${box.top - card.top + box.height * 0.1}px`;
+  mark.style.right = 'auto';
   form.classList.add('posted');
   $('#summary').textContent = text;
   $('#send-wa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;

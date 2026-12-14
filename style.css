@@ -122,7 +122,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lead { font-size: clamp(1.08rem, 1.6vw, 1.3rem); max-width: 34rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0 1.2rem; }
 .concept-note { font-size: .9rem; color: var(--ink-soft); max-width: 30rem; }
-.hint { display: none; }
+.story > .stage > .hint, .hint { display: none; }
 .cards { display: grid; gap: 2rem; padding: 0 1.25rem 4rem; max-width: 46rem; margin-inline: auto; }
 .chapter {
   position: relative; background: var(--paper); border-radius: var(--r); padding: 1.4rem 1.4rem 1.2rem 1.4rem; box-shadow: var(--shadow);
@@ -339,7 +339,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .look-grid { grid-template-columns: 1fr; }
   .back { grid-template-columns: 1fr; }
   .message { border-right: 0; padding-right: 0; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; margin-bottom: .8rem; }
-  .js-card .stamp { top: auto; bottom: calc(100% - 13rem); }
 }
 @media (max-width: 720px) {
   .legend-toggle { display: inline-flex; }
